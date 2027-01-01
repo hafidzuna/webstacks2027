@@ -1,61 +1,45 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="id">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview Animasi</title>
+  <style>
+    html, body { margin: 0; background: #111; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+    }
+    canvas {
+      display: block;
+      width: 100vmin;
+      height: 100vmin;
+      width: 100dvmin;
+      height: 100dvmin;
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="id"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Preview Animasi&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>html, body { margin: 0; background: #111; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100dvh;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>place-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>canvas {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100vmin;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100vmin;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100dvmin;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100dvmin;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;canvas id="canvas"&gt;&lt;/canvas&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://unpkg.com/@rive-app/canvas@2"&gt;&lt;/script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const canvas = document.getElementById("canvas");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const r = new rive.Rive({</p>
-<p class="p1"><span class="Apple-converted-space">      </span>src: "webstacks-2027.riv",</p>
-<p class="p1"><span class="Apple-converted-space">      </span>canvas,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>autoplay: true,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>stateMachines: "State Machine 1", // samain dengan nama di file lo</p>
-<p class="p1"><span class="Apple-converted-space">      </span>autoBind: true,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>layout: new rive.Layout({</p>
-<p class="p1"><span class="Apple-converted-space">        </span>fit: rive.Fit.Contain,</p>
-<p class="p1"><span class="Apple-converted-space">        </span>alignment: rive.Alignment.Center,</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}),</p>
-<p class="p1"><span class="Apple-converted-space">      </span>onLoad: () =&gt; r.resizeDrawingSurfaceToCanvas(),</p>
-<p class="p1"><span class="Apple-converted-space">    </span>});</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>new ResizeObserver(() =&gt; r.resizeDrawingSurfaceToCanvas()).observe(canvas);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <canvas id="canvas"></canvas>
+  <script src="https://unpkg.com/@rive-app/canvas@2"></script>
+  <script>
+    const canvas = document.getElementById("canvas");
+    const r = new rive.Rive({
+      src: "webstacks-2027.riv",
+      canvas,
+      autoplay: true,
+      stateMachines: "State Machine 1", // samain dengan nama di file lo
+      autoBind: true,
+      layout: new rive.Layout({
+        fit: rive.Fit.Contain,
+        alignment: rive.Alignment.Center,
+      }),
+      onLoad: () => r.resizeDrawingSurfaceToCanvas(),
+    });
+
+    new ResizeObserver(() => r.resizeDrawingSurfaceToCanvas()).observe(canvas);
+  </script>
 </body>
 </html>
